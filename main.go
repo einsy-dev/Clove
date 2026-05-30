@@ -31,16 +31,15 @@ func main() {
 	})
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title:          "Clove",
-		X:              1000,
-		Y:              500,
-		Width:          350,
-		MinWidth:       350,
-		MaxWidth:       700,
-		Height:         500,
-		MinHeight:      500,
-		MaxHeight:      800,
+		Width:          600,
+		Height:         350,
 		AlwaysOnTop:    true,
-		EnableFileDrop: true,
+		// EnableFileDrop: true,
+		// HideOnFocusLost: true,
+		// Frameless: true,
+		DisableResize: true,
+		BackgroundType: application.BackgroundTypeTranslucent,
+		BackgroundColour: application.NewRGBA(20, 20, 20, 120),
 	})
 	err := app.Run()
 	if err != nil {

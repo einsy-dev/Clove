@@ -41,7 +41,7 @@ tasks:
     env:
       PRODUCTION: '{{if eq .DEV "true"}}false{{else}}true{{end}}'
     vars:
-      BUILD_COMMAND: '{{if eq .DEV "true"}}build:dev{{else}}build{{end}}'
+      BUILD_COMMAND: '{{if eq .DEV "true"}}build{{else}}build{{end}}'
 
   frontend:vendor:puppertino:
     summary: Fetches Puppertino CSS into frontend/public for consistent mobile styling
@@ -113,6 +113,7 @@ tasks:
     deps:
       - task: install:frontend:deps
     cmds:
+      - echo "devodev"
       - npm run dev -- --port {{.VITE_PORT}} --strictPort
 
   update:build-assets:
