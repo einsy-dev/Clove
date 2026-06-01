@@ -1,3 +1,5 @@
+import Page from '$/shared/page';
+
 export default function Home() {
-	return <div>qssMode</div>;
+	return <Page>qssMode</Page>;
 }

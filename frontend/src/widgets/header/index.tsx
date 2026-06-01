@@ -1,9 +1,8 @@
-export default function Header() {
-	return (
-		<div class="flex flex-1 bg-red-500">
-			<div></div>
+import { createSignal } from 'solid-js';
+export { default as Menu } from './menu';
+export { default as Search } from './search';
 
-			<div></div>
-		</div>
-	);
-}
+export const header = createSignal({
+	search: '',
+	menu: '' // pinned / favorites / totp
+});

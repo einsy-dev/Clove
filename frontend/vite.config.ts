@@ -7,5 +7,8 @@ export default defineConfig({
 	plugins: [solid(), tailwindcss(), wails('./bindings')],
 	resolve: {
 		tsconfigPaths: true
+	},
+	optimizeDeps: {
+		include: ['lucide-solid']
 	}
 });

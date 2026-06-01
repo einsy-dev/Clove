@@ -1,21 +1,21 @@
-import { Route, Router } from '@solidjs/router';
-import Home from './routes';
-import _404 from './routes/404';
+import { Menu, Search } from '$widgets/header';
 import Clipboard from './routes/clipboard';
-import Header from './widgets/header';
 
-export function App() {
+export function App(props: any) {
 	return (
-		<div>
-			<Header />
-			efe222wdww
-			<div>
+		<div class="flex h-screen gap-1 overflow-hidden p-1 text-white">
+			<div class="flex min-h-0 w-1/2 flex-col">
+				<Search />
 				<Clipboard />
-				<Router>
-					<Route path="/" component={Home} />
-					<Route path="404" component={_404} />
-				</Router>
+			</div>
+
+			<div class="w-1/2">
+				<Menu />
+				<div class="flex grow">{props.children}</div>
 			</div>
 		</div>
 	);
 }
+
+// const name = "SolidJS";
+// fn`Hello ${name}!`;
